@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunny Hedge Maze</title>
+<meta name="description" content="A bright garden maze: guide the big fox to three gold keys, dodge the bee guards, dash past danger, drop pathfinding pins, fill in the minimap and escape through the Sun Gate.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316a34a'/%3E%3Ccircle cx='32' cy='26' r='15' fill='%23ffd166'/%3E%3Ccircle cx='32' cy='44' r='11' fill='%23f97316'/%3E%3C/svg%3E">
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(180deg, #aee3ff 0%, #d9f99d 55%, #7cc24f 100%);
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  #game {
+    display: block;
+    touch-action: none;
+    border-radius: 10px;
+    box-shadow: 0 18px 50px rgba(20, 83, 45, 0.35);
+    background: #fff3cf;
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720" aria-label="Sunny Hedge Maze: move the fox with WASD or arrow keys, dash with Shift, click to drop a pathfinding pin, collect three gold keys and escape through the Sun Gate while dodging bee guards"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+<noscript>
+  <p>Sunny Hedge Maze needs JavaScript. Features: three gold keys, bee guards
+  that patrol and chase, a Shift dash, click-to-pin pathfinding, a minimap
+  that fills in as you explore, breadcrumb paw prints, sequential faster
+  runs, score and best-score saving, pause and help panels, and synthesised
+  WebAudio chimes. Keyboard and mouse, fully offline.</p>
+</noscript>
+</body>
+</html>
